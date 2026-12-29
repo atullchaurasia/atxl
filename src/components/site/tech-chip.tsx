@@ -14,20 +14,6 @@ export function TechList({ children, className }: { children: React.ReactNode; c
   return <ul className={cn(LIST, className)}>{children}</ul>;
 }
 
-/** Skills that have no logo (concepts, architectures, practices), as plain text chips. */
-export function TopicList({ topics, className }: { topics: readonly string[]; className?: string }) {
-  if (!topics.length) return null;
-  return (
-    <ul className={cn("flex flex-wrap gap-1.5", className)}>
-      {topics.map((topic) => (
-        <li key={topic} className="rounded-lg bg-foreground/[0.05] px-2.5 py-1 text-muted-foreground text-xs">
-          {topic}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /** A tool as its coloured logo over its name; `name` may be free text, unmapped names get a neutral mark. */
 export function TechTile({ name, size = "md", className }: { name: string; size?: "md" | "sm"; className?: string }) {
   const slug = techSlug(name);
