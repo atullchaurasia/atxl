@@ -1,0 +1,596 @@
+/* registry.css is owned by the shadcn CLI (baby-ui tokens, theme and component keyframes). */
+@import "./registry.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/geist-pixel";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant hoverable {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+:root {
+  --font-heading: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: "Geist Pixel Variable", "Geist Mono Variable", ui-monospace, monospace;
+  --page-width: 42rem;
+  /* Full-width rows and cards: the row squish (0.98) reads as a jump at this size. */
+  --press-scale-surface: 0.995;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-scale-surface: 1;
+  }
+}
+
+/* baby-ui theme.css mappings, verbatim; the CLI only merged its extensions. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-strong: var(--destructive-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-neon: var(--neon);
+  --color-violet: var(--violet);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-strong: var(--info-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-positive: var(--chart-positive);
+  --color-chart-negative: var(--chart-negative);
+
+  --color-surface: var(--surface);
+  --color-overlay: var(--overlay);
+  --color-default: var(--default);
+  --color-default-hover: var(--default-hover);
+  --color-segment: var(--segment);
+  --color-accent-ink: var(--accent-ink);
+  --color-primary-hover: var(--primary-hover);
+
+  --shadow-surface: var(--surface-shadow);
+  --shadow-overlay: var(--overlay-shadow);
+  --shadow-field: var(--field-shadow);
+  --shadow-thumb: var(--thumb-shadow);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 6px);
+  --radius-3xl: calc(var(--radius) + 10px);
+
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+  --ease-drawer: var(--ease-drawer);
+
+  /* Without these a bare `transition-colors` uses Tailwind's own curve, which
+     is most hovers in the system quietly ignoring the motion layer. */
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+  --font-pixel: var(--font-pixel);
+  --container-page: var(--page-width);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 20%, transparent) transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Base UI locks scroll on body; the stable gutter means nothing needs compensating. */
+  body[data-scroll-locked] {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  *:autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--background) inset !important;
+    -webkit-text-fill-color: var(--foreground) !important;
+  }
+}
+
+/* --- Accent presets --- */
+/* baby-ui's brand ramps (swap the accent only; neutrals never move). Measured on this site's
+   surfaces: fills >= 4.5:1 for their label; amber light needs its darker ink for text and rings. */
+
+html[data-accent="neutral"] {
+  --accent: oklch(15% 0 0);
+  --accent-fg: oklch(99% 0 0);
+  --accent-ink: oklch(15% 0 0);
+}
+
+html.dark[data-accent="neutral"] {
+  --accent: oklch(96% 0 0);
+  --accent-fg: #151515;
+  --accent-ink: oklch(96% 0 0);
+}
+
+html[data-accent="blue"] {
+  --accent: oklch(55% 0.18 255);
+  --accent-fg: oklch(99% 0 0);
+  --accent-ink: oklch(55% 0.18 255);
+}
+
+html.dark[data-accent="blue"] {
+  --accent: oklch(70% 0.15 255);
+  --accent-fg: #151515;
+  --accent-ink: oklch(70% 0.15 255);
+}
+
+html[data-accent="violet"] {
+  --accent: oklch(55% 0.2 290);
+  --accent-fg: oklch(99% 0 0);
+  --accent-ink: oklch(55% 0.2 290);
+}
+
+html.dark[data-accent="violet"] {
+  --accent: oklch(72% 0.16 290);
+  --accent-fg: oklch(15% 0 0);
+  --accent-ink: oklch(72% 0.16 290);
+}
+
+html[data-accent="green"] {
+  --accent: oklch(53% 0.14 150);
+  --accent-fg: oklch(99% 0 0);
+  --accent-ink: oklch(53% 0.14 150);
+}
+
+html.dark[data-accent="green"] {
+  --accent: oklch(72% 0.15 150);
+  --accent-fg: oklch(15% 0 0);
+  --accent-ink: oklch(72% 0.15 150);
+}
+
+html[data-accent="amber"] {
+  --accent: oklch(74% 0.15 70);
+  --accent-fg: oklch(20% 0.02 70);
+  --accent-ink: oklch(55% 0.118 70);
+}
+
+html.dark[data-accent="amber"] {
+  --accent: oklch(80% 0.15 75);
+  --accent-fg: oklch(18% 0.02 75);
+  --accent-ink: oklch(80% 0.15 75);
+}
+
+html[data-accent="rose"] {
+  --accent: oklch(57% 0.2 12);
+  --accent-fg: oklch(99% 0 0);
+  --accent-ink: oklch(57% 0.2 12);
+}
+
+html.dark[data-accent="rose"] {
+  --accent: oklch(70% 0.17 12);
+  --accent-fg: oklch(15% 0 0);
+  --accent-ink: oklch(70% 0.17 12);
+}
+
+html[data-accent="teal"] {
+  --accent: oklch(53% 0.092 185);
+  --accent-fg: oklch(99% 0 0);
+  --accent-ink: oklch(53% 0.092 185);
+}
+
+html.dark[data-accent="teal"] {
+  --accent: oklch(72% 0.13 185);
+  --accent-fg: oklch(15% 0 0);
+  --accent-ink: oklch(72% 0.13 185);
+}
+
+/* --- Pixel display face --- */
+/* ELSH is Geist Pixel's element-shape axis (0 square ... 100 line). Hover morphs it. */
+@property --elsh {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.pixel {
+  font-family: var(--font-pixel);
+  font-variation-settings: "ELSH" var(--elsh);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  transition: --elsh var(--duration-slow) var(--ease-out);
+}
+
+/* --- Page transitions --- */
+/* Names apply to route changes only: during the theme reveal the whole page must be one snapshot. */
+html:not([data-theme-reveal]) [style*="--vt-name"] {
+  view-transition-name: var(--vt-name);
+}
+::view-transition-old(root) {
+  animation: page-out var(--duration-fast) var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in var(--duration-slow) var(--ease-out) both;
+}
+
+::view-transition-group(site-header),
+::view-transition-group(site-sidebar),
+::view-transition-group(site-topbar) {
+  animation: none;
+}
+
+::view-transition-old(site-sidebar),
+::view-transition-old(site-topbar) {
+  display: none;
+}
+
+::view-transition-new(site-sidebar),
+::view-transition-new(site-topbar) {
+  animation: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    translate: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--duration-instant);
+    animation-name: fade-only;
+  }
+
+  ::view-transition-group(*) {
+    animation: none;
+  }
+
+  .pixel {
+    transition: none;
+  }
+}
+
+/* Switching accent crossfades the whole page as one snapshot. */
+html[data-theme-reveal="accent"]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-theme-reveal="accent"]::view-transition-new(root) {
+  animation: fade-only var(--duration-slow) var(--ease-out);
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+}
+
+/* --- First-visit intro --- */
+/* A pure-CSS timeline from first paint (durations come from intro.tsx as custom properties), so it
+   runs before hydration and finishes even without JavaScript. Returning visitors get `intro-done`. */
+#intro {
+  clip-path: inset(0 0 0 0);
+  animation:
+    intro-lift var(--intro-lift) var(--ease-in-out) var(--intro-lift-at) forwards,
+    intro-hide 1ms linear var(--intro-end) forwards;
+}
+
+#intro[data-skipped] {
+  animation:
+    intro-lift var(--intro-lift) var(--ease-in-out) forwards,
+    intro-hide 1ms linear var(--intro-lift) forwards;
+}
+
+.intro-word {
+  opacity: 0;
+  animation: intro-word var(--intro-word) linear calc(var(--intro-i) * var(--intro-word)) both;
+}
+
+.intro-greet {
+  animation: intro-out var(--duration-fast) var(--ease-out) var(--intro-greet-end) forwards;
+}
+
+.intro-name {
+  opacity: 0;
+  animation: intro-name var(--duration-slow) var(--ease-out) var(--intro-greet-end) forwards;
+}
+
+html.intro-done #intro {
+  display: none;
+}
+
+/* Page entrances wait for the curtain, so they play as it lifts. */
+html:not(.intro-done) .rise {
+  animation-delay: calc(var(--intro-delay, 2.08s) + var(--i, 0) * var(--stagger-step));
+}
+
+@keyframes intro-word {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 0.25em;
+  }
+  25%,
+  80% {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 -0.25em;
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-name {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+}
+
+@keyframes intro-lift {
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes intro-hide {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro {
+    display: none;
+  }
+
+  html:not(.intro-done) .rise {
+    animation-delay: 0s;
+  }
+}
+
+/* --- Navigation progress --- */
+.nav-sweep {
+  animation: nav-sweep 1.1s var(--ease-in-out) infinite;
+}
+
+@keyframes nav-sweep {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-sweep {
+    width: 100%;
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* --- Entrance --- */
+/* Sections rise once on first paint; --i staggers siblings. */
+.rise {
+  animation: rise var(--duration-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger-step));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--enter-lift);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation-name: fade-only;
+  }
+}
+
+/* --- Prose --- */
+.prose {
+  --tw-prose-body: var(--muted-foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-links: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--border-strong);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border-strong);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--card);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
+.prose :where(a):not(:where([class~="not-prose"] *)) {
+  text-decoration-line: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-smooth);
+}
+
+.prose :where(a):not(:where([class~="not-prose"] *)):hover {
+  text-decoration-color: currentColor;
+}
+
+:not(pre) > code {
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--muted);
+  padding: 0.1em 0.35em;
+  font-size: 0.875em;
+}
+
+.prose :where(code):not(:where([class~="not-prose"] *))::before,
+.prose :where(code):not(:where([class~="not-prose"] *))::after {
+  content: none;
+}
+
+/* --- Docvia code blocks --- */
+/* Shiki emits both palettes as variables (plugin-shiki `themes`); the class on <html> picks one. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+.prose :where([data-docvia-code], [data-docvia-code-group], .docvia-code-figure) {
+  position: relative;
+  margin-block: 1.5rem;
+}
+.prose :where(.docvia-code-figure) > :where([data-docvia-code]) {
+  margin-block: 0;
+}
+.prose :where(pre) {
+  overflow-x: auto;
+  border-radius: var(--radius-xl);
+  background: var(--card) !important;
+  padding: 1rem 1.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.docvia-code-title {
+  padding: 0 0.25rem 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.docvia-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  border-radius: var(--radius-md);
+  background: var(--background);
+  padding: 0.25rem 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  opacity: 0;
+  box-shadow: var(--surface-shadow);
+  transition: opacity var(--duration-fast) var(--ease-smooth);
+}
+[data-docvia-code]:hover .docvia-copy,
+.docvia-copy:focus-visible,
+.docvia-copy[data-copied] {
+  opacity: 1;
+}
+[data-docvia-code-group] > [role="tablist"] {
+  display: flex;
+  gap: 0.125rem;
+  margin-bottom: 0.375rem;
+}
+[data-docvia-code-group] > [role="tablist"] > [role="tab"] {
+  border-radius: var(--radius-md);
+  padding: 0.25rem 0.625rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+[data-docvia-code-group] > [role="tablist"] > [role="tab"][aria-selected="true"] {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  color: var(--foreground);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

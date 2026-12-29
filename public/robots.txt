@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_serverFn/
+Disallow: /api/search
+
+Sitemap: https://www.atxl.in/sitemap.xml
