@@ -29,7 +29,6 @@ const appConfig = {
       "gemini",
       "mistral",
       "deepseek",
-      "openrouter",
       "huggingface",
       "knowledgegraphs",
       "llamaindex",

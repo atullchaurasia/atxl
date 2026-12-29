@@ -68,7 +68,6 @@ export const TECH: Record<string, TechInfo> = {
   anthropic: { label: "Anthropic", hex: "#D97757", adaptive: true },
   mistral: { label: "Mistral", hex: "#FA520F" },
   deepseek: { label: "DeepSeek", hex: "#4D6BFE" },
-  openrouter: { label: "OpenRouter", hex: "#6467F2" },
   sqs: { label: "Amazon SQS", hex: "#FF4F8B" },
   harness: { label: "Harness", hex: "#00ADE4" },
   latex: { label: "LaTeX", hex: "#008080" },
